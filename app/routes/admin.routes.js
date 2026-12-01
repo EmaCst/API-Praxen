@@ -11,6 +11,7 @@ const users=require("../controllers/users-management.controller");
 const invitations=require("../controllers/association-invitations.controller");
 const adminRequests=require("../controllers/association-admin-requests.controller");
 const memberships=require("../controllers/association-memberships.controller");
+const athleteData=require("../controllers/athlete-data.controller");
 const { rateLimit } = require("express-rate-limit");
 const adminMutationLimit = rateLimit({ windowMs:15*60*1000,limit:15,standardHeaders:"draft-7",legacyHeaders:false });
 
@@ -47,6 +48,12 @@ router.delete("/grupos/:groupId/usuarios/:userId",requirePermission(PERMISSIONS.
 router.get("/usuarios",requirePermission(PERMISSIONS.USERS_MANAGE),users.list);
 router.post("/usuarios/:userId/restablecer-password",requirePermission(PERMISSIONS.USERS_MANAGE),adminMutationLimit,users.resetPassword);
 router.get("/atletas", requirePermission(PERMISSIONS.ATHLETES_LIST), admin.athletes);
+router.get("/atletas/:athleteId/perfil", requirePermission(PERMISSIONS.ATHLETES_LIST), athleteData.adminProfile);
+router.patch("/atletas/:athleteId/perfil", requirePermission(PERMISSIONS.ATHLETES_LIST), adminMutationLimit, athleteData.updateAdminProfile);
+router.get("/atletas/:athleteId/marcas", requirePermission(PERMISSIONS.ATHLETES_LIST), athleteData.adminRecords);
+router.post("/atletas/:athleteId/marcas", requirePermission(PERMISSIONS.ATHLETES_LIST), adminMutationLimit, athleteData.createRecord);
+router.patch("/marcas/:recordId", requirePermission(PERMISSIONS.ATHLETES_LIST), adminMutationLimit, athleteData.updateRecord);
+router.delete("/marcas/:recordId", requirePermission(PERMISSIONS.ATHLETES_LIST), adminMutationLimit, athleteData.deleteRecord);
 router.get("/administradores", requirePermission(PERMISSIONS.ADMINS_MANAGE), manage.list);
 router.post("/administradores", requirePermission(PERMISSIONS.ADMINS_MANAGE), adminMutationLimit, manage.create);
 router.patch("/administradores/:userId/estado", requirePermission(PERMISSIONS.ADMINS_MANAGE), adminMutationLimit, manage.setActive);

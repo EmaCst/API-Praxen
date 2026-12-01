@@ -23,6 +23,7 @@ db.associationMemberships = require("./association-membership.model.js")(sequeli
 db.associationInvitations = require("./association-invitation.model.js")(sequelize, Sequelize.DataTypes);
 db.associationAdminRequests = require("./association-admin-request.model.js")(sequelize, Sequelize.DataTypes);
 db.atletas = require("./atleta.model.js")(sequelize, Sequelize.DataTypes);
+db.swimmingRecords = require("./swimming-record.model.js")(sequelize, Sequelize.DataTypes);
 db.sesiones = require("./sesion.model.js")(sequelize, Sequelize.DataTypes);
 db.adminAudit = require("./admin-audit.model.js")(sequelize, Sequelize.DataTypes);
 db.groups = require("./group.model.js")(sequelize, Sequelize.DataTypes);
