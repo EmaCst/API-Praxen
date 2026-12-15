@@ -49,6 +49,7 @@ router.delete("/entrenamientos/:eventId",requirePermission(PERMISSIONS.TRAINING_
 router.get("/entrenamientos/:eventId/asistencias",requirePermission(PERMISSIONS.TRAINING_READ),training.attendance);
 router.put("/entrenamientos/:eventId/asistencias",requirePermission(PERMISSIONS.TRAINING_MANAGE),adminMutationLimit,training.setAttendance);
 router.get("/anuncios",requirePermission(PERMISSIONS.ANNOUNCEMENTS_READ),announcements.adminList);
+router.get("/anuncios/:announcementId",requirePermission(PERMISSIONS.ANNOUNCEMENTS_READ),announcements.adminDetail);
 router.post("/anuncios",requirePermission(PERMISSIONS.ANNOUNCEMENTS_MANAGE),adminMutationLimit,announcements.create);
 router.patch("/anuncios/:announcementId",requirePermission(PERMISSIONS.ANNOUNCEMENTS_MANAGE),adminMutationLimit,announcements.update);
 router.delete("/anuncios/:announcementId",requirePermission(PERMISSIONS.ANNOUNCEMENTS_MANAGE),adminMutationLimit,announcements.remove);
