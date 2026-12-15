@@ -48,7 +48,7 @@ exports.list = async(req,res)=>{try{
   if(req.query.from!==undefined){if(!iso(req.query.from))throw bad(400,"from debe ser fecha ISO con zona horaria.");clauses.push("e.starts_at>=:fromDate");replacements.fromDate=new Date(req.query.from).toISOString();}
   if(req.query.to!==undefined){if(!iso(req.query.to))throw bad(400,"to debe ser fecha ISO con zona horaria.");clauses.push("e.starts_at<=:toDate");replacements.toDate=new Date(req.query.to).toISOString();}
   const extraWhere=clauses.length?" AND "+clauses.join(" AND "):"";
-  const rows=await db.sequelize.query("SELECT e.id,e.association_id AS \"associationId\",e.group_id AS \"groupId\",g.nombre AS \"groupName\",e.title,e.description,e.starts_at AS \"startsAt\",e.ends_at AS \"endsAt\",e.status,e.created_at AS \"createdAt\" FROM training_events e JOIN groups g ON g.id=e.group_id WHERE e.association_id IN (:ids)"+extraWhere+" ORDER BY e.starts_at DESC,e.id DESC LIMIT :limit OFFSET :offset",{replacements,type:QueryTypes.SELECT});
+  const rows=await db.sequelize.query("SELECT e.id,e.association_id AS \"associationId\",e.group_id AS \"groupId\",g.nombre AS \"groupName\",e.title,e.description,e.starts_at AS \"startsAt\",e.ends_at AS \"endsAt\",e.status,e.created_by_user_id AS \"createdByUserId\",e.updated_by_user_id AS \"updatedByUserId\",e.created_at AS \"createdAt\" FROM training_events e JOIN groups g ON g.id=e.group_id WHERE e.association_id IN (:ids)"+extraWhere+" ORDER BY e.starts_at DESC,e.id DESC LIMIT :limit OFFSET :offset",{replacements,type:QueryTypes.SELECT});
   const countRows=await db.sequelize.query("SELECT COUNT(*)::int AS total FROM training_events e WHERE e.association_id IN (:ids)"+extraWhere,{replacements,type:QueryTypes.SELECT});
   return res.json({total:countRows[0].total,limit,offset,entrenamientos:rows});
 }catch(e){return send(res,e);}};
@@ -90,7 +90,7 @@ exports.cancel=async(req,res)=>{try{
 }catch(e){return send(res,e);}};
 exports.attendance=async(req,res)=>{try{
   const event=await eventFor(req,req.params.eventId);
-  const rows=await db.sequelize.query("SELECT ta.athlete_id AS \"athleteId\",a.nombre AS \"athleteName\",u.username,ta.status,ta.note,ta.marked_at AS \"markedAt\" FROM training_attendance ta JOIN athletes a ON a.id=ta.athlete_id LEFT JOIN users u ON u.id=a.user_id WHERE ta.event_id=:id ORDER BY a.nombre",{replacements:{id:event.id},type:QueryTypes.SELECT});
+  const rows=await db.sequelize.query("SELECT ta.athlete_id AS \"athleteId\",a.nombre AS \"athleteName\",u.username,ta.status,ta.note,ta.marked_by_user_id AS \"markedByUserId\",ta.marked_at AS \"markedAt\" FROM training_attendance ta JOIN athletes a ON a.id=ta.athlete_id LEFT JOIN users u ON u.id=a.user_id WHERE ta.event_id=:id ORDER BY a.nombre",{replacements:{id:event.id},type:QueryTypes.SELECT});
   const summaryRows=await db.sequelize.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE status='present')::int AS present,COUNT(*) FILTER(WHERE status='absent')::int AS absent,COUNT(*) FILTER(WHERE status='justified')::int AS justified,COUNT(*) FILTER(WHERE status='pending')::int AS pending FROM training_attendance WHERE event_id=:id",{replacements:{id:event.id},type:QueryTypes.SELECT});
   const summary=summaryRows[0],marked=summary.total-summary.pending;
   summary.completionPercent=summary.total?Math.round(marked*10000/summary.total)/100:0;
