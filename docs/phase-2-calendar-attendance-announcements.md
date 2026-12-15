@@ -18,8 +18,8 @@
 ## Rutas
 - Admin: `GET/POST /api/admin/entrenamientos`, `PATCH /api/admin/entrenamientos/:eventId`, `DELETE /api/admin/entrenamientos/:eventId`, `GET/PUT /api/admin/entrenamientos/:eventId/asistencias`.
 - Deportista: `GET /api/atletas/me/entrenamientos`, `GET /api/atletas/me/actividad`.
-- Admin: `GET/POST /api/admin/anuncios`, `PATCH/DELETE /api/admin/anuncios/:announcementId`.
-- Deportista: `GET /api/atletas/me/anuncios`, `POST /api/atletas/me/anuncios/:announcementId/leido`.
+- Admin: `GET/POST /api/admin/anuncios`, `GET/PATCH/DELETE /api/admin/anuncios/:announcementId`.
+- Deportista: `GET /api/atletas/me/anuncios`, `GET /api/atletas/me/anuncios/no-leidos`, `GET /api/atletas/me/anuncios/:announcementId`, `POST /api/atletas/me/anuncios/:announcementId/leido`.
 
 ## Seguridad
 - La autorización de asociación se valida en servidor con el contexto/membresía activa.
