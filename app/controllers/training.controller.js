@@ -5,7 +5,7 @@ const { ROLES } = require("../security/roles");
 const { resolveAssociationIds, assertAssociationAccess } = require("../security/association-access");
 const bad = (status, message) => Object.assign(new Error(message), { status });
 const id = v => { const n=Number(v); return Number.isSafeInteger(n)&&n>0?n:null; };
-const iso = v => typeof v==="string" && !Number.isNaN(Date.parse(v));
+const iso = v => typeof v==="string" && /(?:Z|[+-]\\d{2}:\\d{2})$/i.test(v) && !Number.isNaN(Date.parse(v));
 function send(res,e){ if(e.status)return res.status(e.status).json({message:e.message}); if(e.parent?.code==="23505")return res.status(409).json({message:"Ya existe el registro solicitado."}); console.error("Error calendario/asistencia:",e); return res.status(500).json({message:"No se pudo completar la operación."}); }
 async function eventFor(req, raw, transaction) {
   const eventId=id(raw); if(!eventId)throw bad(400,"eventId inválido.");
