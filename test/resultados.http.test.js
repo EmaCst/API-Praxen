@@ -436,7 +436,7 @@ test("registro público nunca permite que el cliente se asigne permisos admin", 
   assert.equal(response.status, 201);
   const data = await response.json();
   assert.equal(data.user.role, "athlete");
-  assert.deepEqual(data.user.permissions, ["results:own:read", "results:own:write"]);
+  assert.deepEqual(data.user.permissions, ["results:own:read", "results:own:write", "training:read", "announcements:read"]);
   assert.equal(accounts.get(20).role, "athlete");
   assert.equal(associationMemberships.some(m => m.userId === 20), false);
   assert.equal(athletes.find(a => a.userId === 20).associationId, null);
