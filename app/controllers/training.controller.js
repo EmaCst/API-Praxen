@@ -22,10 +22,11 @@ async function associationForGroup(req, groupId, transaction) {
 }
 function eventInput(b, partial=false) {
   if(!b||typeof b!=="object"||Array.isArray(b))throw bad(400,"El cuerpo debe ser JSON.");
-  const allowed=["title","description","startsAt","endsAt","status"];
+  const allowed=partial?["title","description","startsAt","endsAt","status"]:["groupId","title","description","startsAt","endsAt","status"];
   if(Object.keys(b).some(k=>!allowed.includes(k)))throw bad(400,"Hay campos no permitidos.");
   const out={};
   if(!partial||b.title!==undefined){if(typeof b.title!=="string"||b.title.trim().length<2||b.title.trim().length>160)throw bad(400,"title debe tener 2-160 caracteres.");out.title=b.title.trim();}
+  if(!partial){out.description=null;out.endsAt=null;}
   if(b.description!==undefined){if(b.description!==null&&(typeof b.description!=="string"||b.description.length>1000))throw bad(400,"description supera 1000 caracteres.");out.description=b.description?.trim()||null;}
   if(!partial||b.startsAt!==undefined){if(!iso(b.startsAt))throw bad(400,"startsAt debe ser una fecha ISO válida con zona horaria.");out.startsAt=new Date(b.startsAt).toISOString();}
   if(b.endsAt!==undefined){if(b.endsAt!==null&&!iso(b.endsAt))throw bad(400,"endsAt debe ser ISO o null.");out.endsAt=b.endsAt?new Date(b.endsAt).toISOString():null;}
