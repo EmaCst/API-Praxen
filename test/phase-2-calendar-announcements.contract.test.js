@@ -30,3 +30,11 @@ test("las rutas exponen administración de entrenamientos y feed personal de anu
  for(const token of ["/entrenamientos",":eventId/asistencias","/anuncios/:announcementId"])assert.ok(adminRoutes.includes(token),token);
  for(const token of ["/me/entrenamientos","/me/actividad","/me/anuncios/no-leidos","/me/anuncios/:announcementId"])assert.ok(athleteRoutes.includes(token),token);
 });
+
+test("los controladores, rutas y servidor de fase 2 tienen sintaxis JavaScript válida",()=>{
+ const vm=require("node:vm");
+ for(const relative of ["../app/controllers/training.controller.js","../app/controllers/announcements.controller.js","../app/routes/admin.routes.js","../app/routes/atleta.routes.js","../server.js"]){
+  const source=fs.readFileSync(path.join(__dirname,relative),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:relative}),relative);
+ }
+});
