@@ -1,4 +1,5 @@
 -- Calendario por grupo, asistencia individual y centro de anuncios.
+CREATE UNIQUE INDEX IF NOT EXISTS groups_id_association_unique_idx ON groups(id, association_id);
 CREATE TABLE IF NOT EXISTS training_events (
   id BIGSERIAL PRIMARY KEY,
   association_id INTEGER NOT NULL REFERENCES associations(id) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -16,7 +17,6 @@ CREATE TABLE IF NOT EXISTS training_events (
   CONSTRAINT training_events_group_association_fk FOREIGN KEY (group_id, association_id)
     REFERENCES groups(id, association_id) ON UPDATE CASCADE ON DELETE RESTRICT
 );
-CREATE UNIQUE INDEX IF NOT EXISTS groups_id_association_unique_idx ON groups(id, association_id);
 CREATE INDEX IF NOT EXISTS training_events_association_starts_idx ON training_events(association_id, starts_at DESC);
 CREATE INDEX IF NOT EXISTS training_events_group_starts_idx ON training_events(group_id, starts_at DESC);
 
