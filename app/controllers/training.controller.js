@@ -49,7 +49,7 @@ exports.list = async(req,res)=>{try{
   if(req.query.to!==undefined){if(!iso(req.query.to))throw bad(400,"to debe ser fecha ISO con zona horaria.");clauses.push("e.starts_at<=:toDate");replacements.toDate=new Date(req.query.to).toISOString();}
   const extraWhere=clauses.length?" AND "+clauses.join(" AND "):"";
   const rows=await db.sequelize.query("SELECT e.id,e.association_id AS \"associationId\",e.group_id AS \"groupId\",g.nombre AS \"groupName\",e.title,e.description,e.starts_at AS \"startsAt\",e.ends_at AS \"endsAt\",e.status,e.created_at AS \"createdAt\" FROM training_events e JOIN groups g ON g.id=e.group_id WHERE e.association_id IN (:ids)"+extraWhere+" ORDER BY e.starts_at DESC,e.id DESC LIMIT :limit OFFSET :offset",{replacements,type:QueryTypes.SELECT});
-  const countRows=await db.sequelize.query("SELECT COUNT(*)::int AS total FROM training_events e WHERE e.association_id IN (:ids)"+groupClause,{replacements,type:QueryTypes.SELECT});
+  const countRows=await db.sequelize.query("SELECT COUNT(*)::int AS total FROM training_events e WHERE e.association_id IN (:ids)"+extraWhere,{replacements,type:QueryTypes.SELECT});
   return res.json({total:countRows[0].total,limit,offset,entrenamientos:rows});
 }catch(e){return send(res,e);}};
 exports.create=async(req,res)=>{try{
